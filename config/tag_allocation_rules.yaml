@@ -1,0 +1,37 @@
+# Primary logic: parse the UCP_TagName tag.
+# Format example: UCP--Compute--Cliq--Catalog
+# Owner is derived from the third segment (0-based index 2).
+# Matching is case-insensitive for keys and values.
+
+default_owner: "Unallocated"
+
+ucp_tag_name:
+  tag_key: "UCP_TagName"
+  delimiter: "--"
+  owner_segment_index: 2
+  owner_map:
+    cliq: "Cliq"
+    croma: "Croma"
+    platform: "TDL"
+
+rules:
+  - owner: "Cliq"
+    match_any:
+      costCenter: ["cliq", "CLIQ", "tata-cliq", "tatacliq"]
+      businessUnit: ["cliq", "tata cliq", "tata-cliq"]
+      billedTo: ["cliq", "tata cliq"]
+      project: ["cliq"]
+
+  - owner: "Croma"
+    match_any:
+      costCenter: ["croma"]
+      businessUnit: ["croma"]
+      billedTo: ["croma"]
+      project: ["croma"]
+
+  - owner: "TDL"
+    match_any:
+      costCenter: ["platform", "tdl"]
+      businessUnit: ["platform", "tdl"]
+      billedTo: ["platform", "tdl"]
+      project: ["platform", "tdl"]
